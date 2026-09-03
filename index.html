@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Anas is the founder of Anas Interactive, building games and productivity apps.">
+  <title>Anas Interactive | Games, tools, and thoughtful interfaces</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("portfolio-theme");
+      if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") {
+        document.documentElement.dataset.theme = savedTheme;
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Anas Interactive home">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span>Anas Interactive</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="theme-switcher" role="group" aria-label="Color theme">
+      <button type="button" data-set-theme="light" aria-label="Use light theme">Light</button>
+      <button type="button" data-set-theme="dark" aria-label="Use dark theme">Dark</button>
+      <button type="button" data-set-theme="system" aria-label="Use system theme">System</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Founder &amp; builder</p>
+        <h1>I build <em>the future</em></h1>
+        <p class="hero-text">I’m Anas, the founder and leader of Anas Interactive. I build games and productivity apps with thoughtful interfaces, sturdy backends, and a clear purpose.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#skills">Explore my skills <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="mailto:anasjccoding@gmail.com">Let’s talk <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Anas Interactive studio dashboard" role="img">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="studio-panel">
+          <div class="mac-toolbar">
+            <span class="mac-dots"><i></i><i></i><i></i></span>
+            <span class="panel-kicker">ANAS / INTERACTIVE</span>
+            <span class="mac-toolbar-action">•••</span>
+          </div>
+          <div class="panel-header"><span class="panel-kicker">WORKSPACE / OVERVIEW</span><span class="panel-index">LIVE</span></div>
+          <div class="launch-console">
+            <div class="simple-orbit simple-orbit-orange"></div>
+            <div class="simple-orbit simple-orbit-green"></div>
+            <div class="simple-mark">AI</div>
+            <span class="simple-note simple-note-top">IDEAS / TOOLS / GAMES</span>
+            <span class="simple-note simple-note-bottom">MADE WITH INTENT</span>
+          </div>
+          <div class="panel-footer"><span>BUILDING IN PUBLIC</span><span class="panel-arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-label="What I do">
+      <div class="marquee-track">
+        <div class="marquee-content">GAMES <span>✦</span> APPS <span>✦</span> BACKENDS <span>✦</span> UI SYSTEMS <span>✦</span></div>
+        <div class="marquee-content" aria-hidden="true">GAMES <span>✦</span> APPS <span>✦</span> BACKENDS <span>✦</span> UI SYSTEMS <span>✦</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap skills-section" id="skills">
+      <div class="section-heading">
+        <p class="eyebrow">The toolkit</p>
+        <h2>Things I’m good<br><em>at.</em></h2>
+        <p>I turn thoughtful ideas into practical tools, clear experiences, and work that earns its place.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-card featured"><span class="card-number">01</span><span class="skill-icon">&lt;/&gt;</span><h3>Flutter &amp; Dart</h3><p>Cross-platform interfaces and mobile apps with a polished, native feel.</p><span class="skill-level">Intermediate · UI / mobile</span></article>
+        <article class="skill-card"><span class="card-number">02</span><span class="skill-icon">◈</span><h3>Godot Engine</h3><p>Strong game development knowledge, from mechanics to shipped projects.</p><span class="skill-level">Strong · game dev</span></article>
+        <article class="skill-card"><span class="card-number">03</span><span class="skill-icon">{ }</span><h3>Backend development</h3><p>Reliable services and the logic that keeps products moving.</p><span class="skill-level">Building · systems</span></article>
+        <article class="skill-card"><span class="card-number">04</span><span class="skill-icon">✧</span><h3>Web development</h3><p>JavaScript, CSS, and HTML for clear, responsive digital experiences.</p><span class="skill-level">Fluent · web</span></article>
+        <article class="skill-card"><span class="card-number">05</span><span class="skill-icon">⚙</span><h3>Unity</h3><p>Solid hands-on experience prototyping and shaping interactive worlds.</p><span class="skill-level">Experienced · prototyping</span></article>
+        <article class="skill-card"><span class="card-number">06</span><span class="skill-icon">✎</span><h3>AI prompting</h3><p>Prompt-based workflows that turn rough ideas into useful momentum.</p><span class="skill-level">Practical · workflows</span></article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-wrap about-layout">
+        <div class="about-badge">ANAS<br><strong>INTERACTIVE</strong><br><span>EST. 2024</span></div>
+        <div class="about-copy">
+          <p class="eyebrow">The human behind the screen</p>
+          <h2 class="handwritten-heading">I make useful things<br><em>that helps people</em></h2>
+          <p>My work focuses on privacy first, offline apps built for productivity. I design minimal, user‑friendly tools and experiences that balance efficiency with clarity.</p>
+          <div class="interest-list"><span>Mobile games</span><span>Pixel art</span><span>Shaders</span><span>UI design</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section section-wrap" id="sunday">
+      <figure class="project-banner">
+        <span class="project-banner-label">CURRENTLY BUILDING</span>
+        <img src="assets/sunday-banner.png" alt="Sunday daily planner app banner" loading="lazy">
+      </figure>
+      <div class="project-intro">
+        <h2>Sunday</h2>
+        <p class="project-type">Daily planner · Productivity app</p>
+        <p class="project-description">A calm, privacy-first planner for turning a busy day into a clear next step.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap" id="contact">
+    <div><span class="brand-mark" aria-hidden="true">AI</span><span>Made with intent by Anas.</span></div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#sunday">Currently building</a>
+    </nav>
+    <a class="footer-email" href="mailto:anasjccoding@gmail.com">anasjccoding@gmail.com ↗</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
