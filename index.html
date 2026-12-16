@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f1ea">
   <title>Anas Interactive | Game Developer &amp; App Builder</title>
-  <meta name="description" content="Meet Anas, founder of Anas Interactive. Explore skills in Flutter, Dart, Godot, Unity, backend development, web design, AI workflows, and projects including TextBI and Sunday.">
+  <meta name="description" content="Meet Anas, founder of Anas Interactive. Explore software development skills and projects including Civilization - Folk Battles, TextBI, and Sunday.">
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="SRDoUBk6adfovfpD_oNQG4BuT_fqkUjoUKlzWg_xtz0">
   <link rel="canonical" href="https://anasjdev.github.io/MY_SKILLS/">
@@ -75,10 +75,25 @@
         "@id": "https://anasjdev.github.io/MY_SKILLS/#textbi",
         "name": "TextBI",
         "url": "https://anasjdev.github.io/TEXTBI/",
-        "description": "A browser-based design studio for wallpapers, logos, YouTube banners, and text-behind-image artwork.",
+        "description": "A browser-based creative studio for wallpapers, logos, and YouTube banners.",
         "applicationCategory": "DesignApplication",
         "operatingSystem": "Any",
         "isAccessibleForFree": true,
+        "author": {
+          "@id": "https://anasjdev.github.io/MY_SKILLS/#person"
+        },
+        "publisher": {
+          "@id": "https://anasjdev.github.io/MY_SKILLS/#organization"
+        }
+      },
+      {
+        "@type": "VideoGame",
+        "@id": "https://anasjdev.github.io/MY_SKILLS/#civilization",
+        "name": "Civilization - Folk Battles",
+        "url": "https://github.com/Anas-Interactive/Civilization-Folk-Battles",
+        "description": "A turn-based Android strategy game with procedurally generated worlds, city building, resource management, and battles for up to four players.",
+        "gamePlatform": "Android",
+        "genre": "Strategy",
         "author": {
           "@id": "https://anasjdev.github.io/MY_SKILLS/#person"
         },
@@ -190,13 +205,28 @@
     <section class="projects-section section-wrap" id="projects" aria-labelledby="projects-heading">
       <div class="projects-heading">
         <div>
-          <p class="eyebrow">Featured apps</p>
+          <p class="eyebrow">Featured projects</p>
           <h2 id="projects-heading">Projects</h2>
         </div>
-        <p>Open an app, download Sunday, or follow work in progress.</p>
+        <p>Explore my major game project, open TextBI, or download Sunday.</p>
       </div>
 
       <div class="projects-grid">
+        <article class="project-card civilization-card" id="civilization">
+          <div class="project-card-logo">
+            <img src="assets/civilization-logo.png" alt="Civilization - Folk Battles pixel-art logo" width="116" height="148">
+          </div>
+          <div class="project-card-content">
+            <p class="project-kicker">Major project · Android strategy game</p>
+            <h3>Civilization<br><span>Folk Battles</span></h3>
+            <p>A turn-based strategy game with generated worlds, city building, resource management, and battles for up to four players.</p>
+            <div class="civilization-card-actions">
+              <a class="project-card-action" href="https://github.com/Anas-Interactive/Civilization-Folk-Battles" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <span class="project-card-status">Android beta coming soon</span>
+            </div>
+          </div>
+        </article>
+
         <a class="project-card textbi-card" id="textbi" href="https://anasjdev.github.io/TEXTBI/" target="_blank" rel="noopener noreferrer" aria-label="Open TextBI in a new tab">
           <div class="project-card-logo">
             <img src="assets/textbi-logo.svg" alt="TextBI app logo" width="48" height="48">
@@ -204,7 +234,7 @@
           <div class="project-card-content">
             <p class="project-kicker">Design tool · 2026</p>
             <h3>Text<span>BI</span></h3>
-            <p>Wallpaper, logo, banner, and text-behind-image design in your browser.</p>
+            <p>Wallpaper, logo, and YouTube banner design in your browser.</p>
             <span class="project-card-action">Open app <span aria-hidden="true">↗</span></span>
           </div>
         </a>
@@ -221,17 +251,6 @@
           </div>
         </a>
 
-        <article class="project-card paperline-card" id="paperline" aria-label="Paperline PDF editor, under development">
-          <div class="project-card-logo">
-            <img src="assets/paperline-logo.svg" alt="Paperline PDF editor logo" width="64" height="64">
-          </div>
-          <div class="project-card-content">
-            <p class="project-kicker">Under development</p>
-            <h3>Paperline</h3>
-            <p>A focused free PDF editor for viewing and editing PDF documents in the browser.</p>
-            <span class="project-card-action project-card-status">Source not ready <span aria-hidden="true">•</span></span>
-          </div>
-        </article>
       </div>
     </section>
   </main>
