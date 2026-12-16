@@ -11,7 +11,7 @@ a { color:inherit; text-decoration:none; }
 .site-header { min-height:82px; display:flex; align-items:center; gap:34px; border-bottom:1px solid var(--line); }
 .brand,.site-footer>div { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-.03em; }
 .brand-mark { display:grid; place-items:center; width:30px; height:30px; background:var(--accent); color:#171717; font:500 11px "DM Mono",monospace; transform:rotate(-6deg); }
-.site-nav { display:flex; gap:26px; margin-left:auto; font-size:13px; color:var(--muted); }
+.site-nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:12px 20px; margin-left:auto; font-size:12px; color:var(--muted); }
 .site-nav a:hover,.text-link:hover,.site-footer a:hover { color:var(--accent); }
 .theme-switcher { display:flex; gap:3px; padding:3px; border:1px solid var(--line); border-radius:99px; }
 .theme-switcher button { min-height:32px; border:0; border-radius:99px; background:transparent; color:var(--muted); padding:6px 9px; font:10px "DM Mono",monospace; cursor:pointer; }
