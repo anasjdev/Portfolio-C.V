@@ -74,6 +74,11 @@ em { color:var(--accent); font-style:normal; }
 .project-card-content { min-width:0; }
 .project-card-content h3 { margin:6px 0 8px; font-size:clamp(32px,3vw,44px); line-height:1; letter-spacing:-.07em; }
 .textbi-card h3 span { color:#00bfff; }
+.minimopdf-card .project-card-logo { background:#f8fafc; }
+.minimopdf-card .project-card-logo img { width:96px; height:96px; }
+.spangrid-card .project-card-logo { background:#09090b; }
+.spangrid-card .project-card-logo img { width:82px; height:82px; }
+.spangrid-card h3 span { color:#3b82f6; }
 .project-card-content>p:not(.project-kicker) { max-width:330px; margin:0; color:var(--muted); font-size:14px; }
 .project-card-action { display:inline-flex; margin-top:14px; padding-bottom:4px; border-bottom:1px solid var(--accent); color:var(--ink); font:10px "DM Mono",monospace; text-transform:uppercase; }
 .civilization-card h3 { font-size:clamp(30px,2.7vw,38px); line-height:1.04; }
