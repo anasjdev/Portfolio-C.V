@@ -134,12 +134,149 @@
   }
   </script>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .theme-switcher [data-set-theme].is-active,
+    .theme-switcher [data-set-theme][aria-pressed="true"] {
+      font-weight: 700;
+    }
+
+    .voidlog-card .project-card-action.is-disabled {
+      opacity: 0.45;
+      color: var(--muted);
+      border-bottom-color: var(--line);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .mac-vscode-window {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 460px);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d1117;
+      border: 1px solid var(--ink);
+      box-shadow: var(--shadow);
+      font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #e6edf3;
+    }
+
+    .mac-vscode-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      user-select: none;
+    }
+
+    .mac-vscode-lights {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mac-vscode-lights span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .mac-light-close { background: #ff5f56; }
+    .mac-light-minimize { background: #ffbd2e; }
+    .mac-light-zoom { background: #27c93f; }
+
+    .mac-vscode-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      font-size: 11px;
+      color: #e6edf3;
+    }
+
+    .mac-vscode-tab-lang {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(121, 192, 255, 0.14);
+      color: #79c0ff;
+    }
+
+    .mac-vscode-spacer { width: 34px; }
+    .mac-vscode-scroll { max-height: 360px; overflow: auto; background: #0d1117; }
+    .mac-vscode-code { margin: 0; padding: 14px 0; font-size: 12px; line-height: 1.55; }
+    .mac-code-line { display: flex; padding: 0 14px 0 0; min-width: max-content; }
+    .mac-code-line:hover { background: rgba(177, 186, 196, 0.06); }
+    .mac-line-num { width: 40px; padding-right: 12px; text-align: right; color: #6e7681; user-select: none; }
+    .mac-line-content { white-space: pre; color: #e6edf3; }
+    .gh-punct { color: #8b949e; }
+    .gh-attr { color: #79c0ff; }
+    .gh-str { color: #a5d6ff; }
+    .gh-kw { color: #ff7b72; }
+    .mac-vscode-statusbar {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: #161b22;
+      border-top: 1px solid #30363d;
+      font-size: 10px;
+      color: #8b949e;
+    }
+  </style>
   <script>
     (() => {
-      const savedTheme = localStorage.getItem("portfolio-theme");
-      if (savedTheme === "light" || savedTheme === "dark" || savedTheme === "system") {
-        document.documentElement.dataset.theme = savedTheme;
-      }
+      const STORAGE_KEY = "portfolio-theme";
+      const VALID_THEMES = ["light", "dark", "system"];
+
+      const getSavedTheme = () => {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          return VALID_THEMES.includes(saved) ? saved : "system";
+        } catch {
+          return "system";
+        }
+      };
+
+      const syncThemeButtons = (mode) => {
+        document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+          const active = btn.getAttribute("data-set-theme") === mode;
+          btn.setAttribute("aria-pressed", String(active));
+          btn.classList.toggle("active", active);
+          btn.classList.toggle("is-active", active);
+        });
+      };
+
+      const setThemeMode = (mode) => {
+        const next = VALID_THEMES.includes(mode) ? mode : "system";
+        document.documentElement.dataset.theme = next;
+        document.documentElement.setAttribute("data-theme", next);
+        try {
+          localStorage.setItem(STORAGE_KEY, next);
+        } catch {
+          // Ignore storage restrictions
+        }
+        syncThemeButtons(next);
+      };
+
+      const initialTheme = getSavedTheme();
+      document.documentElement.dataset.theme = initialTheme;
+      document.documentElement.setAttribute("data-theme", initialTheme);
+
+      document.addEventListener("DOMContentLoaded", () => {
+        syncThemeButtons(document.documentElement.dataset.theme || initialTheme);
+        document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            setThemeMode(btn.getAttribute("data-set-theme"));
+          });
+        });
+      });
     })();
   </script>
 </head>
@@ -171,24 +308,30 @@
           <a class="button button-primary" href="#skills">Explore my skills <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="hero-art" aria-label="Anas Interactive studio dashboard" role="img">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="studio-panel">
-          <div class="mac-toolbar">
-            <span class="mac-dots"><i></i><i></i><i></i></span>
-            <span class="panel-kicker">ANAS / INTERACTIVE</span>
-            <span class="mac-toolbar-action">•••</span>
+
+      <div class="hero-art" aria-label="VS Code window showing Anas Interactive configuration snippet">
+        <div class="mac-vscode-window">
+          <div class="mac-vscode-topbar">
+            <div class="mac-vscode-lights" aria-hidden="true">
+              <span class="mac-light-close"></span>
+              <span class="mac-light-minimize"></span>
+              <span class="mac-light-zoom"></span>
+            </div>
+            <div class="mac-vscode-tab" title="studio.config.ts">
+              <span class="mac-vscode-tab-lang">TS</span>
+              <span>studio.config.ts</span>
+            </div>
+            <span class="mac-vscode-spacer" aria-hidden="true"></span>
           </div>
-          <div class="panel-header"><span class="panel-kicker">WORKSPACE / OVERVIEW</span><span class="panel-index">LIVE</span></div>
-          <div class="launch-console">
-            <div class="simple-orbit simple-orbit-orange"></div>
-            <div class="simple-orbit simple-orbit-green"></div>
-            <div class="simple-mark">AI</div>
-            <span class="simple-note simple-note-top">IDEAS / TOOLS / GAMES</span>
-            <span class="simple-note simple-note-bottom">MADE WITH INTENT</span>
+
+          <div class="mac-vscode-scroll" tabindex="0" aria-label="Scrollable source code">
+            <pre class="mac-vscode-code" id="vscode-source-container"></pre>
           </div>
-          <div class="panel-footer"><span class="panel-arrow">↗</span></div>
+
+          <div class="mac-vscode-statusbar">
+            <span>Visual Studio Code · macOS</span>
+            <span id="vscode-line-count">5 lines · UTF-8 · TS</span>
+          </div>
         </div>
       </div>
     </section>
@@ -227,7 +370,7 @@
           <p class="eyebrow">The human behind the screen</p>
           <h2 class="handwritten-heading" id="about-heading">I make useful things<br><em>that help people</em></h2>
           <p>I am Anas, a game developer and software developer building practical digital products across mobile apps, games, backends, and web experiences. From Flutter and Dart interfaces and Godot or Unity prototypes to product logic, UI systems, and AI-assisted workflows, I create tools that are useful, clear, and built to work.</p>
-          <div class="interest-list"><span>Mobile games</span><span>Pixel art</span><span>Shaders</span><span>UI design</span><span>Software development</span><span>Problem solving</span></div>
+          <div class="interest-list"><span>Movies</span><span>Chess</span><span>Sherlock Holmes</span><span>Programming</span><span>Vibe Coding</span><span>Milsim shooters</span></div>
         </div>
       </div>
     </section>
@@ -323,8 +466,8 @@
             <h3>VoidLog</h3>
             <p>Redact secrets from logs, compare <code>.env</code> files, and create safe templates. Your data stays in your browser.</p>
             <div class="voidlog-card-actions">
-              <a class="project-card-action" href="https://anas-interactive.github.io/VoidLog/" target="_blank" rel="noopener noreferrer">Open app <span aria-hidden="true">↗</span></a>
-              <a class="project-card-action" href="https://github.com/Anas-Interactive/VoidLog" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+              <a class="project-card-action is-disabled" aria-disabled="true" tabindex="-1">Open app <span aria-hidden="true">↗</span></a>
+              <a class="project-card-action is-disabled" aria-disabled="true" tabindex="-1">View source <span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </article>
@@ -373,7 +516,6 @@
             </div>
           </div>
         </article>
-
       </div>
     </section>
   </main>
@@ -388,6 +530,33 @@
       <a href="#sunday">Currently building</a>
     </nav>
   </footer>
-  <script src="script.js"></script>
+
+  <script>
+    (() => {
+      const snippetLines = [
+        '<span class="gh-kw">export const</span> <span class="gh-attr">anasInteractive</span> <span class="gh-punct">= {</span>',
+        '  <span class="gh-attr">role</span><span class="gh-punct">:</span> <span class="gh-str">"Founder &amp; Software Developer"</span><span class="gh-punct">,</span>',
+        '  <span class="gh-attr">stack</span><span class="gh-punct">: [</span><span class="gh-str">"Flutter"</span><span class="gh-punct">,</span> <span class="gh-str">"Dart"</span><span class="gh-punct">,</span> <span class="gh-str">"Godot"</span><span class="gh-punct">,</span> <span class="gh-str">"Unity"</span><span class="gh-punct">,</span> <span class="gh-str">"Backends"</span><span class="gh-punct">],</span>',
+        '  <span class="gh-attr">focus</span><span class="gh-punct">: [</span><span class="gh-str">"Games"</span><span class="gh-punct">,</span> <span class="gh-str">"Productivity Apps"</span><span class="gh-punct">,</span> <span class="gh-str">"Clean UI"</span><span class="gh-punct">],</span>',
+        '<span class="gh-punct">};</span>'
+      ];
+
+      const container = document.getElementById("vscode-source-container");
+      const lineCountEl = document.getElementById("vscode-line-count");
+
+      if (container) {
+        container.innerHTML = snippetLines
+          .map(
+            (html, index) =>
+              `<div class="mac-code-line"><span class="mac-line-num">${index + 1}</span><span class="mac-line-content">${html}</span></div>`
+          )
+          .join("");
+      }
+
+      if (lineCountEl) {
+        lineCountEl.textContent = `${snippetLines.length} lines · UTF-8 · TS`;
+      }
+    })();
+  </script>
 </body>
 </html>
